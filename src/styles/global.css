@@ -122,7 +122,18 @@ a {
 }
 
 .desktop-nav a {
-	padding-block: 8px;
+	display: inline-flex;
+	min-height: 48px;
+	align-items: center;
+	padding-block: 12px;
+}
+
+.desktop-nav a,
+.mobile-nav__panel a {
+	font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+	font-weight: 700;
+	line-height: 1.35;
+	white-space: nowrap;
 }
 
 .desktop-nav a:hover,
@@ -1180,10 +1191,6 @@ h2 {
 		gap: 14px;
 	}
 
-	.desktop-nav a {
-		font-size: 0.76rem;
-	}
-
 	.site-header__inner {
 		gap: 16px;
 	}
@@ -1232,9 +1239,14 @@ h2 {
 	}
 
 	.mobile-nav summary {
-		padding: 9px 0 9px 12px;
-		font-size: 0.84rem;
-		font-weight: 750;
+		display: flex;
+		min-height: 48px;
+		align-items: center;
+		padding: 10px 0 10px 16px;
+		font-family: var(--display);
+		font-size: 1.0625rem;
+		font-weight: 700;
+		line-height: 1.35;
 		list-style: none;
 		cursor: pointer;
 	}
@@ -1257,10 +1269,10 @@ h2 {
 	.mobile-nav__panel {
 		position: absolute;
 		top: calc(100% + 15px);
-		right: -10px;
+		right: 0;
 		display: grid;
-		min-width: 210px;
-		gap: 2px;
+		width: min(280px, calc(100vw - 36px));
+		gap: 4px;
 		padding: 10px;
 		border: 1px solid var(--line);
 		background: var(--paper);
@@ -1268,7 +1280,11 @@ h2 {
 	}
 
 	.mobile-nav__panel a {
-		padding: 10px;
+		display: flex;
+		min-height: 48px;
+		align-items: center;
+		padding: 12px 14px;
+		font-size: 1.125rem;
 	}
 
 	.hero,
@@ -1458,7 +1474,9 @@ h2 {
 	.mix-sample__play strong { font-size: 1.05rem; }
 }
 
-.about-band__copy h2 { font-size: clamp(3.2rem, 6vw, 6.2rem); overflow-wrap: anywhere; }
+.about-band__copy { container-type: inline-size; }
+.about-band__copy h2 { font-size: clamp(2.25rem, 11cqi, 4.5rem); overflow-wrap: normal; word-break: normal; }
+.about-band__unbroken { white-space: nowrap; }
 @media (max-width: 360px) {
 	.section-heading h2 { font-size: 2.9rem; }
 }
@@ -1498,7 +1516,7 @@ h1, h2 { text-wrap: balance; overflow-wrap: anywhere; }
 .section-heading .section-aside { flex: 0 1 360px; max-width: 360px; line-height: 1.7; }
 .about-hero h1, .contact-cta h2 { line-height: 1.12; }
 @media (max-width: 740px) {
- h2, .about-band__copy h2 { font-size: clamp(2.5rem, 10vw, 3.5rem); }
+ h2 { font-size: clamp(2.5rem, 10vw, 3.5rem); }
  .section-heading .section-aside { flex: auto; max-width: 100%; }
  .page-hero h1 { font-size: clamp(3rem, 13vw, 5rem); }
  .section-heading { gap: 24px; margin-bottom: 32px; }

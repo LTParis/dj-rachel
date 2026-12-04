@@ -1,6 +1,7 @@
 ---
 layout: ../../../layouts/ArticleLayout.astro
 title: "Not just a DJ: The hats nobody warned me about"
+seoTitle: "Not Just a DJ: The Hats I Wear"
 description: "Sales, marketing, research, and tech support: the unexpected roles that come with life behind the decks."
 date: "2026-11-22"
 topic: "DJing"

@@ -18,7 +18,7 @@ const articleSchema = {
 	inLanguage: "en-US",
 };
 ---
-<SiteLayout title={`${frontmatter.title} | DJ Rachel Lynch`} description={frontmatter.description} schema={[articleSchema]}>
+<SiteLayout title={`${frontmatter.seoTitle ?? frontmatter.title} | DJ Rachel Lynch`} description={frontmatter.description} schema={[articleSchema]}>
 	<main id="main" class="page-width article">
 		<a class="button" href="/writing/">← All blogs</a>
 		<header>

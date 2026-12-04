@@ -1,6 +1,7 @@
 ---
 layout: ../../../layouts/ArticleLayout.astro
 title: "I was corporatized (and it was costing me bookings)"
+seoTitle: "How Going Corporate Cost Me Bookings"
 description: "How replacing sterile sales conversations with emotional intelligence and genuine connection changed my DJ business."
 date: "2026-11-22"
 topic: "DJ business"

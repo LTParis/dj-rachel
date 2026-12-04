@@ -17,14 +17,14 @@ const articles = Object.values(import.meta.glob<MarkdownInstance<Article>>("./po
 		<section class="page-width writing-list" aria-label="Articles">
 			{articles.length ? <div class="writing-grid">{articles.map(article => <a class="writing-card" href={article.url}>
 				<p class="eyebrow">{article.frontmatter.topic}</p>
-				<h3>{article.frontmatter.title}</h3>
+				<h2>{article.frontmatter.title}</h2>
 				<p>{article.frontmatter.description}</p>
 				<span class="button button--small">Read article →</span>
 			</a>)}</div> : null}
 			<div class="writing-grid">
 				{publishedArticles.map(article => <a class="writing-card published-article" href={article.href} target="_blank" rel="noopener noreferrer">
 					<p class="eyebrow">{article.publication} · {article.topic}</p>
-					<h3>{article.title}</h3>
+					<h2>{article.title}</h2>
 					<p>{article.description}</p>
 					<span class="button button--small">{article.archive ? "Read in the publication archive" : "Read the original article"} →</span>
 				</a>)}
@@ -41,5 +41,6 @@ const articles = Object.values(import.meta.glob<MarkdownInstance<Article>>("./po
 	.writing-card { padding: 28px; border: 4px solid var(--pink); background: #000; color: #fff; text-decoration: none; }
 	.writing-card:hover, .writing-card:focus-visible { background: #000; outline: 3px solid var(--pink); outline-offset: 4px; }
 	.writing-card .eyebrow { color: #fff; }
-	.writing-card h3 { color: #fff; font-weight: 900; font-family: var(--display); font-size: 1.6rem; }
+	/* Keep the original card typography and spacing when promoting headings to h2. */
+	.writing-card h2 { color: #fff; font-weight: 900; font-family: var(--display); font-size: 1.6rem; line-height: 1.65; letter-spacing: normal; margin-bottom: 1em; text-wrap: wrap; overflow-wrap: normal; }
 </style>

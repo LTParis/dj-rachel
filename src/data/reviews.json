@@ -1,15 +1,32 @@
 {
   "meta": {
-    "inputRecords": 131,
-    "includedUniqueReviews": 109,
+    "inputRecords": 132,
+    "includedUniqueReviews": 110,
     "excludedEmptyRecords": 16,
     "mergedDuplicateRecords": 6,
     "sourceRecords": {
-      "Google": 69,
+      "Google": 70,
       "Facebook": 46
     }
   },
   "reviews": [
+    {
+      "id": "rachel-review-132",
+      "text": "We had Rachel at our corporate holiday event last night. Rachel was extremely accommodating, went with the flow, got people dancing and played the perfect mix of music! Everyone had a blast and we’ll definitely be looking to use Rachel in the future!",
+      "reviewer": "Jessica Williams",
+      "sources": [
+        {
+          "id": 132,
+          "platform": "Google",
+          "reviewer": "Jessica Williams",
+          "date": "2026-12-13",
+          "dateIsExact": true,
+          "rating": 5,
+          "recommendation": null
+        }
+      ],
+      "date": "2026-12-13"
+    },
     {
       "id": "rachel-review-131",
       "text": "Truly the best of the best! We couldn’t have asked for a better DJ. She was super organized and super on top of everything. She uses the Vibo app which helps you lay out your entire timeline and exactly what you want to happen at each moment of the day. She also was amazing at coordinating with other vendors to make sure everyone had the time they needed. It was about a week before the wedding that we realized catering and DJ were not in sync and she was awesome about helping figure that out. Throughout the night she was also super attentive to us and all of our guests. She made sure we had drinks at dinner and kept us on schedule. Our dance floor wasn’t the most packed since we did have an older crowd but she got everyone pumping and kept them going for most of the night. She truly was so attentive and kind. Couldn’t have asked for a better night!",

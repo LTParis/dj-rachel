@@ -1,0 +1,141 @@
+---
+import "../styles/global.css";
+import { Image } from "astro:assets";
+import Seo from "../components/Seo.astro";
+import LinkIcon from "../components/LinkIcon.astro";
+import portrait from "../assets/photos/485803166_3118932788254150_7100244311701559589_n.jpg";
+import { bookingLink, weddingLink, eventLinks, websiteLink, musicLinks, industryLinks, socialLinks } from "../data/links";
+---
+
+<!doctype html>
+<html lang="en" class="links-document">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="theme-color" content="#000000" />
+		<Seo title="DJ Rachel | Connect With Me" description="Your vibe. Your way. Book DJ Rachel, explore weddings and events, listen to mixes, and connect with her music and DJ community." noindex />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	</head>
+	<body class="links-page">
+		<a class="skip-link" href="#links-content">Skip to links</a>
+		<main id="links-content" class="link-hub">
+			<header class="profile">
+				<div class="profile__identity">
+					<Image class="profile__portrait" src={portrait} alt="DJ Rachel smiling in a silver jacket." widths={[96, 192]} sizes="(max-width: 360px) 72px, 88px" width={192} height={192} format="webp" loading="eager" fetchpriority="high" />
+					<div>
+						<h1>DJ RACHEL</h1>
+						<p class="profile__tagline">Your vibe. <span>Your way.</span></p>
+						<p class="profile__location">Connecticut &amp; Beyond</p>
+					</div>
+				</div>
+				<p class="profile__roles"><span class="profile__role">Wedding DJ</span> <span class="profile__separator" aria-hidden="true">•</span> <span class="profile__role">Corporate Entertainment</span> <span class="profile__separator" aria-hidden="true">•</span> <span class="profile__role">Industry Educator</span> <span class="profile__separator" aria-hidden="true">•</span> <span class="profile__role">Content Creator</span></p>
+			</header>
+
+			<section class="link-section" aria-labelledby="celebrate-heading">
+				<h2 id="celebrate-heading">Let’s Celebrate</h2>
+				<div class="link-stack">
+					<a class="hub-link hub-link--booking" href={bookingLink.href} data-link-id={bookingLink.id} data-link-name={bookingLink.label} data-link-section="celebrate">
+						<LinkIcon name={bookingLink.icon} /><span>{bookingLink.label}</span><span class="hub-link__arrow"><LinkIcon name="external" /></span>
+					</a>
+					<a class="hub-link" href={weddingLink.href} data-link-id={weddingLink.id} data-link-name={weddingLink.label} data-link-section="celebrate">
+						<LinkIcon name={weddingLink.icon} /><span>{weddingLink.label}</span><span class="hub-link__arrow"><LinkIcon name="arrow" /></span>
+					</a>
+					<details class="event-options">
+						<summary class="hub-link"><LinkIcon name="events" /><span>Corporate &amp; Private Events</span><span class="hub-link__chevron"><LinkIcon name="chevron" /></span></summary>
+						<div class="event-options__links">
+							{eventLinks.map(link => <a class="hub-link hub-link--option" href={link.href} data-link-id={link.id} data-link-name={link.label} data-link-section="celebrate"><LinkIcon name={link.icon} /><span>{link.label}</span><span class="hub-link__arrow"><LinkIcon name="arrow" /></span></a>)}
+						</div>
+					</details>
+					<a class="hub-link" href={websiteLink.href} data-link-id={websiteLink.id} data-link-name={websiteLink.label} data-link-section="celebrate">
+						<LinkIcon name={websiteLink.icon} /><span>{websiteLink.label}</span><span class="hub-link__arrow"><LinkIcon name="arrow" /></span>
+					</a>
+				</div>
+			</section>
+
+			<section class="link-section" aria-labelledby="music-heading">
+				<h2 id="music-heading">Music &amp; Content</h2>
+				<div class="link-stack">
+					{musicLinks.map(link => <a class="hub-link" href={link.href} data-link-id={link.id} data-link-name={link.label} data-link-section="music"><LinkIcon name={link.icon} /><span>{link.label}</span><span class="hub-link__arrow"><LinkIcon name={link.href.startsWith("/") ? "arrow" : "external"} /></span></a>)}
+				</div>
+			</section>
+
+			<section class="link-section" aria-labelledby="industry-heading">
+				<h2 id="industry-heading">For DJs &amp; Industry Professionals</h2>
+				<div class="link-stack">
+					{industryLinks.map(link => <a class="hub-link" href={link.href} data-link-id={link.id} data-link-name={link.label} data-link-section="industry"><LinkIcon name={link.icon} /><span>{link.label}</span><span class="hub-link__arrow"><LinkIcon name="external" /></span></a>)}
+				</div>
+			</section>
+
+			<nav class="hub-socials" aria-label="Connect with DJ Rachel">
+				{socialLinks.map(link => <a href={link.href} aria-label={link.label} data-link-id={link.id} data-link-name={link.label} data-link-section="social"><LinkIcon name={link.icon} /></a>)}
+			</nav>
+			<p class="hub-signoff">DJ Rachel Entertainment</p>
+		</main>
+	</body>
+</html>
+
+<script>
+	import { readCampaign, withCampaign } from "../lib/linksAttribution";
+	const campaign = readCampaign(window.location.search);
+	for (const anchor of document.querySelectorAll<HTMLAnchorElement>("a[data-link-id]")) {
+		anchor.href = withCampaign(anchor.getAttribute("href") ?? "", window.location.origin, campaign);
+	}
+
+	document.addEventListener("click", (event) => {
+		const anchor = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[data-link-id]") : null;
+		if (!anchor) return;
+		const destination = new URL(anchor.href);
+		destination.search = "";
+		destination.hash = "";
+		const detail = { link_id: anchor.dataset.linkId!, link_text: anchor.dataset.linkName!, link_section: anchor.dataset.linkSection!, link_url: destination.href, page_path: window.location.pathname, ...campaign };
+		// Existing analytics can consume this event. Navigation never waits for tracking.
+		window.dispatchEvent(new CustomEvent("dj-rachel:link-click", { detail }));
+		const analytics = window as Window & { gtag?: (...args: unknown[]) => void; dataLayer?: unknown[] };
+		try {
+			if (typeof analytics.gtag === "function") analytics.gtag("event", "links_click", { ...detail, transport_type: "beacon" });
+			else if (Array.isArray(analytics.dataLayer)) analytics.dataLayer.push({ event: "links_click", ...detail });
+		} catch {
+			// A failed analytics integration must never interrupt a booking or social link.
+		}
+	}, { capture: true });
+</script>
+
+<style>
+	:global(html.links-document) { background: #000; color-scheme: dark; }
+	:global(body.links-page) { min-height: 100vh; min-height: 100svh; background: #000; color: #fff; font-family: var(--display); font-weight: 600; }
+	.link-hub { width: min(100% - 40px, 520px); margin-inline: auto; padding-top: max(28px, env(safe-area-inset-top)); padding-bottom: max(28px, env(safe-area-inset-bottom)); }
+	.profile { margin-bottom: 28px; }
+	.profile__identity { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; gap: 20px; }
+	.profile__portrait { display: block; width: 88px; height: 88px; border-radius: 50%; object-fit: cover; object-position: center 35%; padding: 3px; border: 2px solid var(--pink); }
+	.profile h1 { margin: 0 0 8px; font-size: 1.05rem; line-height: 1.2; letter-spacing: .14em; font-weight: 800; }
+	.profile__tagline { margin: 0; font-size: clamp(1.5rem, 6vw, 2rem); line-height: 1.08; font-weight: 900; letter-spacing: -.035em; text-wrap: balance; }
+	.profile__tagline span { color: var(--pink); }
+	.profile__location { margin: 10px 0 0; font-size: .78rem; line-height: 1.4; font-weight: 700; letter-spacing: .025em; color: #d6d0d3; }
+	.profile__roles { margin: 18px 0 0; font-size: .8rem; line-height: 1.65; text-align: center; color: #c6bec2; }
+	.profile__role { display: inline-block; max-width: 100%; }
+	.profile__separator { padding-inline: 3px; color: var(--pink); }
+	.link-section + .link-section { margin-top: 30px; }
+	.link-section h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; color: #e5dfe2; font-size: .78rem; line-height: 1.5; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; overflow-wrap: normal; text-wrap: wrap; }
+	.link-section h2::before { content: ""; width: 16px; height: 2px; flex: 0 0 16px; background: var(--pink); }
+	.link-stack { display: grid; gap: 10px; }
+	.hub-link { display: grid; grid-template-columns: 24px minmax(0, 1fr) 18px; gap: 14px; align-items: center; min-height: 62px; padding: 16px 18px; border: 1px solid #393036; border-radius: 10px; background: #111012; color: #fff; font-size: 1rem; line-height: 1.45; font-weight: 700; text-decoration: none; transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease; }
+	.hub-link > :global(svg) { color: #d8d0d4; }
+	.hub-link__arrow { display: flex; color: var(--pink); }
+	.hub-link__arrow > :global(svg), .hub-link__chevron > :global(svg) { width: 18px; height: 18px; }
+	.hub-link--booking { min-height: 76px; border: 1px solid var(--pink); background: var(--pink); font-size: 1.05rem; font-weight: 800; }
+	.hub-link--booking > :global(svg), .hub-link--booking .hub-link__arrow { color: #fff; }
+	.hub-link:focus-visible, .hub-socials a:focus-visible, .skip-link:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+	.hub-link:active { transform: scale(.99); }
+	.event-options summary { list-style: none; cursor: pointer; }
+	.event-options summary::-webkit-details-marker { display: none; }
+	.hub-link__chevron { display: flex; color: var(--pink); transition: transform 160ms ease; }
+	.event-options[open] .hub-link__chevron { transform: rotate(180deg); }
+	.event-options__links { display: grid; gap: 8px; margin: 10px 0 2px 12px; padding-left: 12px; border-left: 1px solid var(--pink); }
+	.hub-link--option { min-height: 52px; padding-block: 12px; font-size: 1rem; }
+	.hub-socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 34px; }
+	.hub-socials a { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid #393036; border-radius: 50%; color: #fff; text-decoration: none; transition: color 160ms ease, border-color 160ms ease, transform 160ms ease; }
+	.hub-signoff { margin: 20px 0 0; color: #b2a8ae; font-size: .75rem; line-height: 1.5; text-align: center; letter-spacing: .03em; }
+	@media (hover: hover) { .hub-link:hover { border-color: var(--pink); background: #1a1418; transform: translateY(-1px); } .hub-link--booking:hover { background: var(--pink); } .hub-socials a:hover { color: var(--pink); border-color: var(--pink); transform: translateY(-1px); } }
+	@media (max-width: 360px) { .profile__identity { grid-template-columns: 72px minmax(0, 1fr); gap: 16px; } .profile__portrait { width: 72px; height: 72px; } .hub-link { gap: 10px; padding-inline: 14px; } }
+	@media (prefers-reduced-motion: reduce) { .hub-link, .hub-socials a, .hub-link__chevron { transition: none; transform: none !important; } }
+</style>

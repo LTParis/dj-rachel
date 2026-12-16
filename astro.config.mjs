@@ -28,8 +28,11 @@ export default defineConfig({
 	trailingSlash: "always",
 	integrations: [
 		sitemap({
-			// Individual gallery photo pages are near-duplicates; the Weddings page links to the gallery.
-			filter: (page) => !new URL(page).pathname.startsWith("/weddings/gallery/"),
+			// The direct-access links page and individual gallery photos stay out of search sitemaps.
+			filter: (page) => {
+				const { pathname } = new URL(page);
+				return pathname !== "/links" && pathname !== "/links/" && !pathname.startsWith("/weddings/gallery/");
+			},
 			serialize(item) {
 				const lastmod = lastModified(new URL(item.url).pathname);
 				return lastmod ? { ...item, lastmod } : item;

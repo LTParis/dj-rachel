@@ -29,6 +29,7 @@ const content = `# DJ Rachel Entertainment
 - [Corporate events](${SITE}/corporate/): corporate and brand event information
 - [Private events](${SITE}/private-events/): private celebration information
 - [About Rachel](${SITE}/about/): About page
+- [Q&A](${SITE}/faq/): wedding DJ questions about booking, pricing, music, planning, sound, lighting, and peace of mind
 - [Reviews](${SITE}/reviews/): ${reviewData.meta.includedUniqueReviews} deduplicated review texts with source attribution
 - [Review data](${SITE}/reviews.json): machine-readable review records and source metadata
 

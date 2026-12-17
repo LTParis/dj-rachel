@@ -4,7 +4,6 @@ import { serviceSchema } from "../data/business";
 import ServicePage from "../components/ServicePage.astro";
 import ContactCta from "../components/ContactCta.astro";
 import WeddingClips from "../components/WeddingClips.astro";
-import WeddingFaq from "../components/WeddingFaq.astro";
 
 const weddingMixes = [
 	{
@@ -96,12 +95,21 @@ const weddingMixes = [
 			</div>
 		</section>
 
-		<WeddingFaq />
+		<section id="wedding-faq" class="wedding-faq-link" aria-labelledby="wedding-faq-link-heading">
+			<div class="page-width wedding-faq-link__inner">
+				<h2 id="wedding-faq-link-heading">Good questions.<br />{" "}<em>Honest answers.</em></h2>
+				<a class="button" href="/faq/">Read the Q&A</a>
+			</div>
+		</section>
 		<ContactCta />
 	</ServicePage>
 </SiteLayout>
 
 <style>
+	.wedding-faq-link { padding-block: clamp(40px, 5vw, 64px); scroll-margin-top: 24px; background: #000; color: #fff; }
+	.wedding-faq-link__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+	.wedding-faq-link h2 { margin: 0; color: #fff; font-size: clamp(2rem, 4vw, 4rem); font-weight: 900; line-height: 1.12; }
+
 	.wedding-story { padding-top: 20px; }
 	.wedding-story h2 { text-transform: none; }
 	.wedding-story__copy { max-width: 800px; margin-top: 36px; font-size: 1.1rem; line-height: 1.8; }

@@ -1,3 +1,5 @@
+import { booking, socialProfiles } from "./business";
+
 export type LinkIcon = "calendar" | "heart" | "events" | "website" | "youtube" | "mixcloud" | "article" | "community" | "education" | "equipment" | "instagram" | "facebook" | "tiktok" | "email" | "arrow" | "external" | "chevron";
 
 export interface ProfileLink {
@@ -10,8 +12,8 @@ export interface ProfileLink {
 // Approved destinations reused from the website. Additional sources are recorded in LINKS-PAGE.md.
 export const bookingLink: ProfileLink = {
 	id: "booking",
-	label: "Check Availability & Book Me",
-	href: "https://www.honeybook.com/widget/dj_rachel_entertainment_272653/cf_id/65dfb2edcac387001f35d407",
+	label: booking.label,
+	href: booking.href,
 	icon: "calendar",
 };
 
@@ -35,8 +37,8 @@ export const industryLinks: ProfileLink[] = [
 ];
 
 export const socialLinks: ProfileLink[] = [
-	{ id: "social-instagram", label: "Instagram: @DJRachelLynch", href: "https://www.instagram.com/djrachellynch/", icon: "instagram" },
-	{ id: "social-facebook", label: "Facebook", href: "https://www.facebook.com/DJRachelRLynch", icon: "facebook" },
+	{ id: "social-instagram", label: `Instagram: @${socialProfiles.instagram.handle}`, href: socialProfiles.instagram.href, icon: "instagram" },
+	{ id: "social-facebook", label: "Facebook", href: socialProfiles.facebook.href, icon: "facebook" },
 	{ id: "social-youtube", label: "YouTube", href: "https://www.youtube.com/@DJRachelLynch", icon: "youtube" },
 	{ id: "social-tiktok", label: "TikTok", href: "https://tiktok.com/@djrachellynch", icon: "tiktok" },
 	{ id: "email", label: "Email DJ Rachel", href: "mailto:djrachel@me.com", icon: "email" },

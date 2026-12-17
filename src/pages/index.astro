@@ -3,6 +3,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import { Image } from "astro:assets";
 import rachelPortrait from "../assets/photos/485803166_3118932788254150_7100244311701559589_n.jpg";
 import ContactCta from "../components/ContactCta.astro";
+import { booking } from "../data/business";
 
 const site = Astro.site!;
 // Structured data for the homepage sizzle reel. uploadDate is when the reel was first published on this site.
@@ -49,7 +50,7 @@ import { serviceCards } from "../data/site";
 				<p class="hero-lead"><strong>But great music is just the beginning.</strong></p>
 				<p class="hero-lead">Club-style mixing. Packed dance floors. No cheesy gimmicks. Thoughtful planning, professional hosting, and an experience that feels entirely your own.</p>
 				<div class="button-row">
-					<a class="button" href="https://www.honeybook.com/widget/dj_rachel_entertainment_272653/cf_id/65dfb2edcac387001f35d407">Book Me</a>
+					<a class="button" href={booking.href}>{booking.label}</a>
 					<a class="button" href="/about/">Get to know Rachel</a>
 				</div>
 			</div>
@@ -120,7 +121,7 @@ import { serviceCards } from "../data/site";
 				<article><h3>03 · Let’s chat.</h3><p>We’ll talk through what you’re planning, what matters most to you, and how you want the room to feel. Bring your questions, your must-haves, and your strong opinions about line dances too.</p></article>
 				<article><h3>04 · I’ll send a proposal. You take it from there.</h3><p>I’ll put together a straightforward, personalized proposal based on everything we discussed. Take a look, ask me anything, and decide if it feels like the right fit.</p><p class="reach-out__reassurance"><strong>No pressure, <em>ever</em>. You should absolutely love your DJ!</strong></p></article>
 			</div>
-			<a class="button" href="https://www.honeybook.com/widget/dj_rachel_entertainment_272653/cf_id/65dfb2edcac387001f35d407">Tell me about your event</a>
+			<a class="button" href={booking.href}>{booking.label}</a>
 		</section>
 
 		<section class="mix-sample" aria-labelledby="mix-heading">

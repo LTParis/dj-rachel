@@ -13,11 +13,11 @@ The page reuses Archivo, the shared `--pink` color and Rachel's approved silver-
 
 ## Destinations
 
-Edit labels and URLs in `src/data/links.ts`. The corporate/private-events disclosure opens two existing service links without inventing a combined service URL. All links use normal same-window navigation, including external destinations, for predictable behavior inside mobile apps.
+Edit page-specific labels and URLs in `src/data/links.ts`. The booking label/form URL and Instagram/Facebook profiles are shared in `src/data/business.ts` so the links page, regular pages, footer, About widget and business metadata stay consistent. The corporate/private-events disclosure opens two existing service links without inventing a combined service URL. All links use normal same-window navigation, including external destinations, for predictable behavior inside mobile apps.
 
 | Button or profile | Destination / verification source |
 | --- | --- |
-| Check Availability & Book Me | Existing HoneyBook widget: `https://www.honeybook.com/widget/dj_rachel_entertainment_272653/cf_id/65dfb2edcac387001f35d407` |
+| Check My Availability | Direct HoneyBook inquiry form: `https://www.honeybook.com/widget/dj_rachel_entertainment_272653/cf_id/65dfb2edcac387001f35d407` |
 | Wedding Entertainment | `/weddings/` |
 | Corporate Events / Private Parties | `/corporate/` / `/private-events/` |
 | Visit My Full Website | `/` |
@@ -27,8 +27,8 @@ Edit labels and URLs in `src/data/links.ts`. The corporate/private-events disclo
 | The DJ Help Desk Community | `https://www.facebook.com/groups/1638189070299025/`, verified public listing titled The DJ Help Desk. The Facebook community itself requires joining. Its origin is corroborated by [DJ Idea Sharing's article](https://djideasharing.com/rachel-lynch-opens-new-facebook-group/). |
 | DJ Education & Resources | Existing website YouTube destination: `https://www.youtube.com/@DJRachelLynch/videos`. Rachel's channel includes tutorials and tips; this is not a separate paid course or resource store. |
 | My Equipment & Brand Partners | [DJ Rachel's DJGearHead profile](https://www.djgearhead.com/gearpro/DJ-Rachel-czozOiIxODciOw), linked as DJ Rachel Profile Page from [DJGearHead](https://www.djgearhead.com/). Rachel can substitute a preferred partner/affiliate page during preview review. |
-| Instagram | `https://www.instagram.com/djrachellynch/`, the restored handle explicitly supplied for this page. Existing pages' Instagram URLs are unchanged. |
-| Facebook | Existing website destination: `https://www.facebook.com/DJRachelRLynch` |
+| Instagram | `https://www.instagram.com/djrachellynch/`, Rachel's reinstated profile. Used throughout the site, including the About profile embed and its fallback. |
+| Facebook | `https://www.facebook.com/share/1CcbEQKiNV/?mibextid=wwXIfr`, Rachel's supplied link, verified to resolve to her Rachel Lynch profile. |
 | YouTube | Existing website destination: `https://www.youtube.com/@DJRachelLynch` |
 | TikTok | `https://tiktok.com/@djrachellynch`, found in Rachel's own [current Linktree profile](https://linktr.ee/DJRachel), alongside the same website, HoneyBook form, email and Mixcloud account. No Linktree service or link is used by the new landing page. |
 | Email | Existing public business email: `mailto:djrachel@me.com` |
@@ -37,7 +37,7 @@ Some social platforms require login or limit automated requests. Public profile 
 
 ## Attribution and click events
 
-Instagram bio URL after approval and production publication:
+Instagram bio URL:
 
 ```text
 https://djrachellynch.com/links?utm_source=instagram&utm_medium=social&utm_campaign=bio
@@ -62,7 +62,7 @@ npm run test:reviews
 
 The project has no lint script. Browser QA should cover narrow phones through desktop, keyboard use, reduced motion, no-JavaScript navigation and the disclosure, UTM forwarding, event delivery with mocked GA4/GTM, no tracker present, and failed tracker behavior. Existing built HTML, sitemap URLs, robots and security headers can be compared with a clean-main build to confirm isolation.
 
-Completed for this preview:
+Completed for the initial links-page preview:
 
 - Build passed (64 pages); all 14 automated tests passed.
 - Chromium and WebKit passed at 320, 360, 390, 430, 768, 1024, 1280 and 1440 pixels, including no horizontal overflow, booking above the initial fold, 48px minimum visible tap targets and a single social-icon row.
@@ -72,4 +72,4 @@ Completed for this preview:
 - All 14 sitemap URLs, existing robots/security/llms files and the 49 gallery-only noindex directives were preserved. Only the new links page adds a noindex directive; no navigation entries were added.
 - HoneyBook, Mixcloud, DJGearHead, Instagram, Facebook and TikTok returned HTTP 200. The private community redirects to Facebook login as expected. Automated direct YouTube access is restricted in this environment; Rachel's channel and its gig-log/tutorial content were verified through public search content and the existing website destination.
 
-Production publication is intentionally pending Rachel's review of the pull request's Cloudflare preview.
+The page is live at `https://djrachellynch.com/links/`. Changes use the site's normal pull-request and `makeitso` publishing workflow.

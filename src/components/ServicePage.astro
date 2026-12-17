@@ -1,6 +1,7 @@
 ---
 import PhotoCarousel from "./PhotoCarousel.astro";
 import { weddingPhotos } from "../data/weddingPhotos";
+import { booking } from "../data/business";
 interface Offer {
 	title: string;
 	copy: string;
@@ -34,7 +35,7 @@ const { eyebrow, title, lead, offersHeading, offers, steps, highlightOffers = fa
 			<p class="eyebrow">{eyebrow}</p>
 			<h1 set:html={title} />
 			{(Array.isArray(lead) ? lead : [lead]).map((paragraph) => <p class="hero-lead">{paragraph}</p>)}
-			<a class="button" href="/#contact">Let's plan your event</a>
+			<a class="button" href={booking.href}>{booking.label}</a>
 		</div>
 		<slot name="hero-media">
 		{weddingHero ? <PhotoCarousel photos={weddingPhotos} label="Wedding photos" galleryBase="/weddings/gallery/" emptyMessage="Wedding photos coming soon" /> : <div class="page-hero__art" aria-hidden="true">

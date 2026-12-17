@@ -1,6 +1,21 @@
 // Business facts used by structured data (schema.org) and llms.txt.
 // Every value here must already be visible on the site and approved by Rachel.
-// When a social link, email, or phone number changes in the footer, update it here too.
+// Booking buttons and social profiles share these values across the site.
+
+export const booking = {
+	label: "Check My Availability",
+	href: "https://www.honeybook.com/widget/dj_rachel_entertainment_272653/cf_id/65dfb2edcac387001f35d407",
+} as const;
+
+export const socialProfiles = {
+	instagram: {
+		handle: "djrachellynch",
+		href: "https://www.instagram.com/djrachellynch/",
+	},
+	facebook: {
+		href: "https://www.facebook.com/share/1CcbEQKiNV/?mibextid=wwXIfr",
+	},
+} as const;
 
 export const business = {
 	name: "DJ Rachel Entertainment",
@@ -18,8 +33,8 @@ export const business = {
 	sameAs: [
 		"https://www.youtube.com/@DJRachelLynch",
 		"https://www.mixcloud.com/djrachellynch/",
-		"https://www.instagram.com/djrachelrlynch/",
-		"https://www.facebook.com/DJRachelRLynch",
+		socialProfiles.instagram.href,
+		socialProfiles.facebook.href,
 	],
 };
 

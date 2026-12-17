@@ -3,9 +3,10 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import ContactCta from "../components/ContactCta.astro";
 import { Image } from "astro:assets";
 import rachelAtTheDecks from "../assets/photos/rachel-at-the-decks.jpg";
+import { booking, socialProfiles } from "../data/business";
 
 const uploads = "UU4qAyR0Rh2FslaZBxeK3Mgw";
-const instagram = "https://www.instagram.com/djrachelrlynch/";
+const instagram = socialProfiles.instagram;
 ---
 
 <SiteLayout title="About DJ Rachel Lynch | DJ Rachel Entertainment" description="Get to know DJ Rachel Lynch, event DJ and host for weddings, corporate events, and private celebrations.">
@@ -13,7 +14,7 @@ const instagram = "https://www.instagram.com/djrachelrlynch/";
 		<section class="page-hero page-width about-hero">
 			<div class="page-hero__copy">
 				<h1>The day I said <span class="story-heading-ending"><em>yes</em><span class="story-heading-period">.</span></span></h1>
-				<a class="button" href="https://www.honeybook.com/widget/dj_rachel_entertainment_272653/cf_id/65dfb2edcac387001f35d407">Let’s connect</a>
+				<a class="button" href={booking.href}>{booking.label}</a>
 			</div>
 			<Image class="about-portrait" src={rachelAtTheDecks} widths={[480, 800, 1280]} sizes="(max-width: 740px) calc(100vw - 36px), 50vw" width={1280} format="webp" loading="eager" fetchpriority="high" alt="Rachel wearing headphones and smiling as she DJs." />
 		</section>
@@ -69,11 +70,11 @@ const instagram = "https://www.instagram.com/djrachelrlynch/";
 				<div>
 					<h2 id="on-instagram">Find me on <em>Instagram.</em></h2>
 					<p>Come behind the booth and beyond. Visit my Instagram for recent posts, videos, and conversations.</p>
-					<a class="button" href={instagram} target="_blank" rel="noopener noreferrer">Follow @djrachelrlynch</a>
+					<a class="button" href={instagram.href} target="_blank" rel="noopener noreferrer">Follow @{instagram.handle}</a>
 				</div>
 				<div class="instagram-widget">
-					<iframe class="instagram-feed" src={`${instagram}embed/`} title="Instagram profile and posts from @djrachelrlynch" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-					<p class="instagram-widget__fallback">Instagram not loading? <a href={instagram} target="_blank" rel="noopener noreferrer">View @djrachelrlynch on Instagram</a>.</p>
+					<iframe class="instagram-feed" src={`${instagram.href}embed/`} title={`Instagram profile and posts from @${instagram.handle}`} loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+					<p class="instagram-widget__fallback">Instagram not loading? <a href={instagram.href} target="_blank" rel="noopener noreferrer">View @{instagram.handle} on Instagram</a>.</p>
 				</div>
 			</div>
 		</section>

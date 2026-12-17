@@ -1,0 +1,67 @@
+---
+import { booking } from "../data/business";
+import { weddingFaqCategories } from "../data/weddingFaq";
+---
+
+<section id="wedding-faq" class="wedding-faq" aria-labelledby="wedding-faq-heading">
+	<div class="page-width">
+		<h2 id="wedding-faq-heading">Good questions.<br />{" "}<em>Honest answers.</em></h2>
+		<p class="faq-intro">Choosing your wedding DJ is kind of a big deal. You're trusting someone with the soundtrack to one of the best days of your life. You should know exactly who you're hiring, what you're getting, and what makes the experience different.</p>
+
+		<nav class="faq-topics" aria-label="Wedding Q&A topics">
+			{weddingFaqCategories.map(category => <a href={"#" + category.id}>{category.title}</a>)}
+		</nav>
+
+		{weddingFaqCategories.map(category => (
+			<section class="faq-category" id={category.id} aria-labelledby={category.id + "-heading"}>
+				<h3 id={category.id + "-heading"}>{category.title}</h3>
+				<div class="faq-grid">
+					{category.items.map(item => (
+						<details class="faq-question">
+							<summary>
+								<h4>{item.question}</h4>
+								<svg class="faq-chevron" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>
+							</summary>
+							<div class="faq-answer">
+								{item.answer.map(paragraph => <p set:html={paragraph} />)}
+							</div>
+						</details>
+					))}
+				</div>
+			</section>
+		))}
+
+		<div class="faq-footer">
+			<a class="button" href={booking.href}>{booking.label}</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	.wedding-faq { padding-block: clamp(64px, 7vw, 96px); background: #000; color: #fff; }
+	.wedding-faq h2 { max-width: 100%; margin-bottom: 24px; color: #fff; font-size: clamp(2.75rem, 6vw, 5.5rem); line-height: 1.08; font-weight: 900; text-transform: none; }
+	.wedding-faq h2 em { color: var(--pink); font-style: normal; }
+	.faq-intro { max-width: 800px; margin-bottom: 28px; color: #e6dde2; font-size: 1.1rem; line-height: 1.8; }
+	.faq-topics { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 48px; }
+	.faq-topics a { display: flex; align-items: center; min-height: 48px; max-width: 100%; padding: 10px 16px; border: 1px solid var(--pink); border-radius: 999px; color: #fff; font-family: var(--display); font-size: .9rem; font-weight: 700; line-height: 1.5; text-decoration: none; overflow-wrap: anywhere; transition: background-color 160ms ease; }
+	.faq-category { min-width: 0; scroll-margin-top: 24px; }
+	.faq-category + .faq-category { margin-top: 44px; }
+	.faq-category h3 { margin: 0 0 20px; padding-left: 16px; border-left: 5px solid var(--pink); color: #fff; font-family: var(--display); font-size: clamp(1.4rem, 2.5vw, 2rem); font-weight: 900; line-height: 1.3; text-transform: none; overflow-wrap: anywhere; }
+	.faq-grid { display: grid; align-items: start; gap: 12px; }
+	.faq-question { min-width: 0; border: 2px solid var(--pink); border-radius: 10px; background: #000; }
+	.faq-question summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 88px; padding: 18px 20px; border-radius: 8px; list-style: none; cursor: pointer; }
+	.faq-question summary::-webkit-details-marker { display: none; }
+	.faq-question h4 { flex: 1; min-width: 0; margin: 0; color: #fff; font-family: var(--display); font-size: 1.1rem; font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+	.faq-chevron { flex: 0 0 22px; color: var(--pink); transition: transform 160ms ease; }
+	.faq-question[open] .faq-chevron { transform: rotate(180deg); }
+	.faq-answer { padding: 0 20px 24px; color: #e6dde2; font-size: 1.05rem; line-height: 1.8; overflow-wrap: anywhere; }
+	.faq-answer p { margin: 0 0 16px; }
+	.faq-answer p:last-child { margin-bottom: 0; }
+	.faq-answer :global(a) { color: #fff; font-weight: 700; text-decoration-color: var(--pink); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+	.faq-footer { margin-top: 40px; }
+	.faq-footer .button { min-height: 54px; padding: 14px 24px; font-size: 1rem; }
+	.faq-question summary:focus-visible, .faq-topics a:focus-visible, .faq-answer :global(a:focus-visible), .faq-footer .button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+	@media (min-width: 900px) { .faq-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+	@media (hover: hover) { .faq-topics a:hover { background: var(--pink); } }
+	@media (prefers-reduced-motion: reduce) { .faq-topics a, .faq-chevron { transition: none; } }
+</style>

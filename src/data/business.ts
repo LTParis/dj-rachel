@@ -67,6 +67,7 @@ export const sectionNames: Record<string, string> = {
 	"private-events": "Private events",
 	about: "About",
 	reviews: "Reviews",
+	faq: "Q&A",
 	writing: "Blogs",
 };
 

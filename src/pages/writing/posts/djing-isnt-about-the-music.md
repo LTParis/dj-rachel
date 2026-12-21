@@ -35,4 +35,8 @@ Empathy is how you:
 
 Every person in that room is experiencing the same event differently. Seeing that is the job.
 
+That's at the heart of how I [bring people together at weddings](/weddings/): paying attention to your guests and making room for everyone to feel part of the celebration.
+
 Reading a room is an exercise in empathy. Everything else is just music.
+
+Bringing together guests with very different tastes? Tell me about your people and how you want your wedding to feel. [Check My Availability](https://www.honeybook.com/widget/dj_rachel_entertainment_272653/cf_id/65dfb2edcac387001f35d407) and let's find your common ground on the dance floor.

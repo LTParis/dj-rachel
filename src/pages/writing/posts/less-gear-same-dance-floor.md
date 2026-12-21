@@ -24,6 +24,10 @@ Of course not. They never hired me for a speaker size. They hired me to give the
 
 Couples aren't just investing in a DJ. They're investing in someone who can pivot, downsize, and keep the party going when things don't go as planned. Flexibility isn't a disappointment. It's an asset.
 
+My [wedding DJ services](/weddings/) are designed around what your celebration actually needs, not how much equipment I can fit into a room.
+
 My value isn't measured by how much equipment I unload. It's measured by what I can deliver with it.
 
 And here's proof. Even with 10-inch subs tucked in a corner, you can still rock a dance floor. 💗
+
+Planning an outdoor wedding or celebrating in a space you love? Let's talk about what your day actually needs. [Check My Availability](https://www.honeybook.com/widget/dj_rachel_entertainment_272653/cf_id/65dfb2edcac387001f35d407) and tell me what you're dreaming up.

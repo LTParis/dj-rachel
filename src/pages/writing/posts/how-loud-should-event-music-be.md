@@ -50,3 +50,5 @@ A great guest experience comes from paying attention throughout the event: walki
 That care is part of what you’re hiring me for.
 
 You’ve brought your favorite people together. I want the music to help you enjoy every part of being with them.
+
+Want a wedding where your guests can enjoy the conversation and the dance floor? I'd love to hear how you picture your day. [Check My Availability](https://www.honeybook.com/widget/dj_rachel_entertainment_272653/cf_id/65dfb2edcac387001f35d407) and let's talk about the right energy for every part of it.

@@ -18,6 +18,10 @@ But I remember. And during dinner, while your dad is sitting across the table, t
 
 I'm always listening, looking for meaningful ways to tie your memories to music. That's how I create opportunities to celebrate in a special way a general playlist can't. You'll never know what you missed without someone professionally dedicated to creating fun, memorable moments for you and the people you've invited to celebrate with you.
 
+That's the difference between having a playlist and working with a [professional wedding DJ](/weddings/) who understands how to create an experience.
+
 I'm not saying your party will be a complete disaster without a DJ. I'm saying you and your guests are more likely to enjoy great entertainment and a great outcome with an awesome DJ than from the money spent on centerpieces, linens, flowers, cake, or a passive playlist. The entertainment and the experience are what people remember and appreciate.
 
 No, you don't need a DJ. But if you want your celebration to look and feel like a real celebration, I'd consider it.
+
+Planning your wedding? I'd love to hear about the songs, stories, and people you want to celebrate. [Check My Availability](https://www.honeybook.com/widget/dj_rachel_entertainment_272653/cf_id/65dfb2edcac387001f35d407) and let's start making it yours.

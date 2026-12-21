@@ -26,6 +26,8 @@ What you’re hiring is talent, delivered through months of planning, preparatio
 
 And then comes the event day, where I deliver exactly what you wanted, elevated and creative.
 
+It's why my [approach to wedding entertainment](/weddings/) goes far beyond the hours I'm behind the DJ booth.
+
 ## The details no one planned for
 
 It’s handling surprises and stressful unknowns so smoothly that they feel like they were always meant to happen.
@@ -37,3 +39,5 @@ That takes intuition, empathy, and real experience. You’re not renting speaker
 You’re paying for someone who cares about your day as much as you do, and who delivers on every promise. I know there’s no second chance at this day. I’m thinking about that every minute, right up until I head home. The only thing on my mind is hoping you’ve had the best time celebrating with the people you love most. ❤️
 
 Wedding DJs aren’t an hourly service. We are outcome-driven businesses.
+
+If you're planning a wedding and want someone thinking through the details with you, I'd love to hear what matters most. [Check My Availability](https://www.honeybook.com/widget/dj_rachel_entertainment_272653/cf_id/65dfb2edcac387001f35d407) and tell me about your day.
